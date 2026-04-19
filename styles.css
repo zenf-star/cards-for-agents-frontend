@@ -1673,15 +1673,72 @@ body[data-mode="light"] .btn.primary { color: #05110A; }
   .waitlist input,
   .waitlist .btn { width: 100%; }
 
-  /* Mandate flow: drop absolutely-positioned visual, keep compact */
-  .prim-flow-col .mandate-flow {
-    aspect-ratio: 1 / 1.3;
-    max-width: 340px;
+}
+
+/* ---- Primitives section: full mobile rebuild ---- */
+@media (max-width: 720px) {
+  /* Prim-stack cards: kill the flex:1 equalization that squishes on mobile */
+  .prim-stack {
+    height: auto !important;
+    gap: 12px;
   }
-  .mandate-flow .m-node,
+  .prim-stack .prim-card {
+    flex: 0 0 auto !important;
+    min-height: auto;
+    padding: 18px 18px;
+    gap: 14px;
+  }
+  .prim-stack .prim-card .body-wrap {
+    gap: 6px;
+  }
+  .prim-stack .prim-card h3 { font-size: 18px; }
+  .prim-stack .prim-card p  { font-size: 14px; line-height: 1.5; display: block; }
+
+  /* Mandate flow: collapse into a static stacked column */
+  .prim-flow-col .mandate-flow {
+    position: relative !important;
+    aspect-ratio: auto !important;
+    height: auto !important;
+    max-width: 440px;
+    margin: 0 auto;
+    padding: 28px 14px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .mandate-flow svg.net,
+  .mandate-flow .label { display: none; }
+
   .mandate-flow .mandate-box,
-  .mandate-flow .card-node { font-size: 10px; }
-  .mandate-flow .mandate-box .rule { font-size: 10px; padding: 4px 0; }
-  .mandate-flow .mandate-box .ttl { font-size: 9px; }
-  .mandate-flow svg.net text { font-size: 8px; }
+  .mandate-flow .m-node,
+  .mandate-flow .card-node {
+    position: static !important;
+    transform: none !important;
+    left: auto !important; right: auto !important;
+    top: auto !important; bottom: auto !important;
+    width: 100% !important;
+    max-width: none !important;
+    box-sizing: border-box;
+  }
+
+  .mandate-flow .mandate-box { padding: 14px; order: 1; }
+  .mandate-flow .m-node.agent     { order: 2; }
+  .mandate-flow .m-node.merchant  { order: 3; }
+  .mandate-flow .card-node        { order: 4; }
+  .mandate-flow .m-node.receipt   { order: 5; }
+
+  .mandate-flow .mandate-box .rule { font-size: 11px; padding: 5px 0; }
+  .mandate-flow .mandate-box .ttl  { font-size: 10px; }
+  .mandate-flow .m-node     { padding: 10px 12px; min-width: 0; }
+  .mandate-flow .card-node  { padding: 12px 14px; }
+}
+
+@media (max-width: 420px) {
+  .mandate-flow .mandate-box { padding: 12px; }
+  .mandate-flow .mandate-box .rule { font-size: 10.5px; }
+
+  /* Final CTA — tighten padding, its section has inline padding-block */
+  .final-cta { padding: 36px 22px; }
+  .final-cta h2 { font-size: 26px !important; }
+  section.section { padding-block: 56px !important; }
 }
