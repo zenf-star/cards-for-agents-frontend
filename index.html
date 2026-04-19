@@ -1,0 +1,981 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cards for Agents — A money layer for autonomous agents</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="styles.css?v=14">
+</head>
+<body data-palette="mint" data-mode="dark" data-density="default" data-copy="A">
+
+<!-- ============================================================
+     Background layers
+     ============================================================ -->
+<video id="bgVideo" autoplay muted loop playsinline preload="auto"
+  src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260328_105406_16f4600d-7a92-4292-b96e-b19156c7830a.mp4"></video>
+<div class="bg-layer bg-vignette"></div>
+
+<!-- ============================================================
+     Nav
+     ============================================================ -->
+<nav class="nav" data-screen-label="Nav">
+  <div class="shell row">
+    <a class="logo">
+      <span class="mark" aria-hidden="true"></span>
+      cards.agents
+    </a>
+    <div class="nav-links" role="navigation">
+      <a>Protocol</a>
+      <a>Docs</a>
+      <a>Mandate spec</a>
+      <a>Security</a>
+      <a>Changelog</a>
+    </div>
+    <div class="nav-cta">
+      <a class="btn ghost">Sign in</a>
+      <a class="btn primary">Join waitlist<span class="arrow">→</span></a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============================================================
+     Hero
+     ============================================================ -->
+<section class="hero" data-screen-label="01 Hero">
+  <div class="shell">
+    <div class="hero-grid">
+
+      <!-- Copy column -->
+      <div>
+        <!-- Variant A: default -->
+        <div class="hero-copy-variant on" data-variant="A">
+          <h1 class="display">
+            Cards.<br>
+            <span class="shiny">Built for agents.</span>
+          </h1>
+          <p class="body lead" style="margin-top:24px">
+            Virtual cards for AI agents — narrow by default, signed mandates, MCP-native. Mint a card, bound its scope, watch every decision stream back.
+          </p>
+        </div>
+
+        <!-- Variant B: money layer -->
+        <div class="hero-copy-variant" data-variant="B">
+          <h1 class="display">
+            The money&nbsp;layer<br>for <span class="serif-it shiny">autonomous agents.</span>
+          </h1>
+          <p class="body lead" style="margin-top:24px">
+            Give every agent its own card, with its own signed mandate. Ten minutes from API key to first authorization — and you never write guardrails in runtime again.
+          </p>
+        </div>
+
+        <!-- Variant C: plan/pay -->
+        <div class="hero-copy-variant" data-variant="C">
+          <h1 class="display">
+            Your agent can plan.<br>
+            <span class="serif-it shiny">Now it can pay.</span>
+          </h1>
+          <p class="body lead" style="margin-top:24px">
+            Issue a bounded virtual card in one POST. Hand the agent an MCP tool. Every authorization runs against a cryptographically signed mandate — enforced at the rail, not in your app.
+          </p>
+        </div>
+
+        <!-- Variant D: a card per agent -->
+        <div class="hero-copy-variant" data-variant="D">
+          <h1 class="display">
+            A card per agent.<br>
+            <span class="serif-it shiny">Not per person.</span>
+          </h1>
+          <p class="body lead" style="margin-top:24px">
+            Agents need their own money, their own scope, and their own paper trail. Cards for Agents is the issuer built around that assumption — from the PAN up.
+          </p>
+        </div>
+
+        <div style="margin-top:32px">
+          <div class="waitlist">
+            <input type="email" placeholder="you@company.com" aria-label="email">
+            <button class="btn primary">Join Waitlist<span class="arrow">→</span></button>
+          </div>
+        </div>
+
+        <div class="meta-row">
+          <span>SOC 2 Type II · in progress</span>
+          <span class="sep">·</span>
+          <span>PCI-DSS isolated</span>
+          <span class="sep">·</span>
+          <span>Available SG · US · EU</span>
+        </div>
+      </div>
+
+      <!-- Flow diagram column -->
+      <!-- Hero right: mandate JSON window -->
+      <div class="hero-right">
+        <div class="glass anatomy-code hero-code">
+          <div class="code-head">
+            <div class="dots"><i></i><i></i><i></i></div>
+            <div class="file">mandate.json · Ed25519 signed</div>
+            <div class="file">#a7f2c1</div>
+          </div>
+<pre><span class="sh-c"># issue a card bounded to one workflow</span>
+<span class="sh-p">$</span> <span class="sh-cmd">curl</span> <span class="sh-f">-X</span> <span class="sh-v">POST</span> <span class="sh-u">api.cards.agents/v1/cards</span> \
+    <span class="sh-f">-H</span> <span class="s">"Authorization: Bearer $KEY"</span> \
+    <span class="sh-f">-d</span> <span class="s">@mandate.json</span>
+
+<span class="sh-sep">────────────────────────────────────────</span>
+
+<span class="c">// subject — which agent this is bound to</span>
+<span class="k">"subject"</span>: <span class="p">{</span>
+  <span class="k">"agent_id"</span>: <span class="s">"ops-agent-7"</span>,
+  <span class="k">"owner"</span>:    <span class="s">"org_acme"</span>,
+  <span class="k">"model"</span>:    <span class="s">"claude-sonnet-4.5"</span>
+<span class="p">}</span>,
+
+<span class="c">// scope — default-deny, explicit allow</span>
+<span class="k">"scope"</span>: <span class="p">{</span>
+  <span class="k">"merchants"</span>: [
+    <span class="s">"aws.amazon.com"</span>,
+    <span class="s">"openai.com"</span>,
+    <span class="s">"anthropic.com"</span>
+  ],
+  <span class="k">"mcc_allow"</span>:   [<span class="n">7372</span>, <span class="n">5734</span>],
+  <span class="k">"cap_per_tx"</span>:  <span class="n">500_00</span>,      <span class="c">// $500</span>
+  <span class="k">"cap_daily"</span>:   <span class="n">20_000_00</span>,   <span class="c">// $20k</span>
+  <span class="k">"currency"</span>:    <span class="s">"USD"</span>
+<span class="p">}</span>,
+
+<span class="c">// signature — Ed25519, anchored to operator key</span>
+<span class="k">"sig"</span>: <span class="p">{</span>
+  <span class="k">"alg"</span>:  <span class="y">"ed25519"</span>,
+  <span class="k">"value"</span>: <span class="b">"0x8b3a…f20c"</span>
+<span class="p">}</span></pre>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- stats strip under hero -->
+    <div class="stats">
+      <div class="stat">
+        <div class="num">142<span class="unit">ms</span></div>
+        <div class="lbl">p50 authorization</div>
+      </div>
+      <div class="stat">
+        <div class="num">0<span class="unit"> events</span></div>
+        <div class="lbl">unbounded spend, ever</div>
+      </div>
+      <div class="stat">
+        <div class="num">100<span class="unit">%</span></div>
+        <div class="lbl">signed receipts</div>
+      </div>
+      <div class="stat">
+        <div class="num">3<span class="unit"> calls</span></div>
+        <div class="lbl">to first authorization</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     02 · Primitives — flow on left, stacked cards on right
+     ============================================================ -->
+<section class="section" data-screen-label="02 Primitives">
+  <div class="shell">
+    <div class="eyebrow"><span class="num">01</span> Primitives</div>
+    <h2 class="h2" style="margin-top:18px;max-width:22ch">Four parts. One contract between your agent and the rail.</h2>
+    <p class="body" style="margin-top:14px">Every authorization is a walk through the same four nodes. Each is a primitive you can issue, revoke, inspect, and reason about on its own.</p>
+
+    <div class="prim-layout">
+      <!-- LEFT: the live flow -->
+      <div class="prim-flow-col">
+        <div class="mandate-flow" id="mandateFlow" aria-hidden="true">
+          <div class="corner tl"></div><div class="corner tr"></div>
+          <div class="corner bl"></div><div class="corner br"></div>
+          <div class="label">Authorization · live</div>
+
+          <svg class="net" viewBox="0 0 400 420" preserveAspectRatio="none">
+            <path class="edge" d="M 80 210 C 140 210, 150 110, 200 110"/>
+            <path class="edge" d="M 200 160 L 200 232"/>
+            <path class="edge" d="M 200 110 C 250 110, 260 210, 320 210"/>
+            <path class="edge" d="M 200 252 C 200 320, 200 340, 200 360"/>
+
+            <path class="pulse-path packet" d="M 80 210 C 140 210, 150 110, 200 110" style="animation-delay:0s"/>
+            <path class="pulse-path packet" d="M 200 160 L 200 232" style="animation-delay:.4s"/>
+            <path class="pulse-path packet" d="M 200 110 C 250 110, 260 210, 320 210" style="animation-delay:1s"/>
+            <path class="pulse-path packet" d="M 200 252 C 200 320, 200 340, 200 360" style="animation-delay:1.6s"/>
+
+            <text x="94"  y="188">T+0ms</text>
+            <text x="210" y="200">T+12ms</text>
+            <text x="264" y="196">T+82ms</text>
+            <text x="210" y="326">T+240ms</text>
+          </svg>
+
+          <div class="m-node agent">
+            <span class="ttl">Agent</span>
+            <div class="val">ops-agent-7</div>
+            <span class="sub">claude-sonnet-4.5</span>
+          </div>
+
+          <div class="mandate-box">
+            <div class="ttl">Mandate <span class="hash">#a7f2…c1</span></div>
+            <div class="rule"><span>merchant · aws.amazon.com</span><span class="ok">allow</span></div>
+            <div class="rule"><span>amount · USD 412.00</span><span class="ok">pass</span></div>
+            <div class="rule"><span>daily cap · 20,000</span><span class="pct">62%</span></div>
+            <div class="rule"><span>signature · Ed25519</span><span class="ok">valid</span></div>
+            <div class="chk">✓</div>
+          </div>
+
+          <div class="card-node">
+            <span class="ttl">Card · bounded</span>
+            <div class="pan">4242 •• •• 0199</div>
+          </div>
+
+          <div class="m-node merchant">
+            <span class="ttl">Merchant</span>
+            <div class="val">aws.amazon.com</div>
+            <span class="sub">MCC 7372 · cloud</span>
+          </div>
+
+          <div class="m-node receipt">
+            <span class="ttl">Receipt → Operator</span>
+            <div class="val">signed · streamed</div>
+            <span class="sub">reconciles to trace_8b3…</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: stacked primitive cards -->
+      <div class="prim-stack">
+      <div class="glass prim-card">
+        <div class="glyph" aria-hidden="true">01</div>
+        <div class="body-wrap">
+          <h3 class="h3">Card</h3>
+          <p>PAN, expiry, CVV. Visa rails, real money. Boring on purpose — every interesting decision happens in the mandate.</p>
+        </div>
+      </div>
+
+      <div class="glass prim-card">
+        <div class="glyph" aria-hidden="true">02</div>
+        <div class="body-wrap">
+          <h3 class="h3">Mandate</h3>
+          <p>A signed scope document. Attached at issuance, enforced at authorization, rejected if tampered with. Ed25519 all the way down.</p>
+        </div>
+      </div>
+
+      <div class="glass prim-card">
+        <div class="glyph" aria-hidden="true">03</div>
+        <div class="body-wrap">
+          <h3 class="h3">MCP tool</h3>
+          <p>The only way the agent can spend. Typed, documented, bounded. Drops into Claude, Cursor, or anything that speaks MCP.</p>
+        </div>
+      </div>
+
+      <div class="glass prim-card">
+        <div class="glyph" aria-hidden="true">04</div>
+        <div class="body-wrap">
+          <h3 class="h3">Receipt</h3>
+          <p>Every auth emits a signed, hashable receipt — linked to the model trace that spawned it. Reconcile once, at the warehouse.</p>
+        </div>
+      </div>
+      </div><!-- /.prim-stack -->
+    </div><!-- /.prim-layout -->
+
+    <!-- 3 calls, inverted light panel as the closing beat of Primitives -->
+    <div class="steps steps-inverted">
+      <div class="step">
+        <div class="step-num"><span class="big">T+0</span><span class="unit">min</span></div>
+        <h3 class="h3">Mint a card</h3>
+        <p>One <code class="mono">POST /v1/cards</code>. Attach a signed mandate describing merchants, caps, and TTL.</p>
+        <div class="chip-row">
+          <span class="tag">POST /v1/cards</span>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num"><span class="big">T+2</span><span class="unit">min</span></div>
+        <h3 class="h3">Hand the agent its tool</h3>
+        <p>The response includes an <code class="mono">mcp://</code> URL. Drop it into your agent's tool list — that's the extent of integration.</p>
+        <div class="chip-row">
+          <span class="tag">mcp://cards.agents/…</span>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num"><span class="big">T+10</span><span class="unit">min</span></div>
+        <h3 class="h3">Watch the stream</h3>
+        <p>Every authorization emits a signed receipt — to your webhook, warehouse, or dashboard. Auth, trace, outcome, rule that matched.</p>
+        <div class="chip-row">
+          <span class="tag on"><span class="dot"></span> live</span>
+          <span class="tag">webhooks</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     04 · Anatomy of a mandate (deep explainer)
+     ============================================================ -->
+<section class="section" data-screen-label="04 Anatomy">
+  <div class="shell">
+    <div class="eyebrow"><span class="num">03</span> Anatomy of a mandate</div>
+    <h2 class="h2" style="margin-top:18px;max-width:22ch">A signed contract between you, the agent, and the rail.</h2>
+    <p class="body" style="margin-top:14px">The mandate is the root of trust. If it can't be verified, the authorization is denied — at the switch, not in your code. Here's the whole thing, top to bottom.</p>
+
+    <div class="anatomy-grid">
+      <!-- Issued card + live feed -->
+      <div class="anatomy-visual">
+        <div class="glass hero-card">
+          <div class="hero-card-head">
+            <span class="eyebrow"><span class="num">ISSUED</span> · card_01J5FX</span>
+            <span class="tag on"><span class="dot"></span> active</span>
+          </div>
+          <div class="hero-card-face">
+            <div class="pan-big">4242 &nbsp;•• &nbsp;•• &nbsp;0199</div>
+            <div class="hero-card-meta">
+              <div><span class="k">AGENT</span><span class="v">ops-agent-7</span></div>
+              <div><span class="k">CAP</span><span class="v">USD 20,000 / day</span></div>
+              <div><span class="k">EXP</span><span class="v">05 / 26</span></div>
+            </div>
+          </div>
+          <div class="hero-card-tags">
+            <span class="tag on"><span class="dot"></span> mandate #a7f2c1</span>
+            <span class="tag">allow-list · 3</span>
+            <span class="tag">MCP</span>
+          </div>
+        </div>
+
+        <div class="glass hero-feed">
+          <div class="hero-feed-head">
+            <span class="eyebrow"><span class="num plain">Live</span> Authorizations</span>
+            <span class="mono feed-counter">1,284 today</span>
+          </div>
+          <div class="feed-list">
+            <div class="feed-row" data-status="ok">
+              <span class="feed-t mono">00:12</span>
+              <span class="feed-m">aws.amazon.com</span>
+              <span class="feed-a mono">$412.00</span>
+              <span class="tag on"><span class="dot"></span>allow</span>
+            </div>
+            <div class="feed-row" data-status="ok">
+              <span class="feed-t mono">00:08</span>
+              <span class="feed-m">openai.com</span>
+              <span class="feed-a mono">$48.00</span>
+              <span class="tag on"><span class="dot"></span>allow</span>
+            </div>
+            <div class="feed-row" data-status="deny">
+              <span class="feed-t mono">00:04</span>
+              <span class="feed-m">unknown-vendor.co</span>
+              <span class="feed-a mono">$19.00</span>
+              <span class="tag warn"><span class="dot"></span>deny</span>
+            </div>
+            <div class="feed-row" data-status="ok">
+              <span class="feed-t mono">00:01</span>
+              <span class="feed-m">anthropic.com</span>
+              <span class="feed-a mono">$120.00</span>
+              <span class="tag on"><span class="dot"></span>allow</span>
+            </div>
+            <div class="feed-row" data-status="ok">
+              <span class="feed-t mono">00:00</span>
+              <span class="feed-m">stripe.com</span>
+              <span class="feed-a mono">$64.00</span>
+              <span class="tag on"><span class="dot"></span>allow</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Annotations -->
+      <div class="anatomy-annot">
+        <div class="item">
+          <div class="marker">◆</div>
+          <h4>Subject</h4>
+          <p>Every card is bound to exactly one agent instance. Swap the agent, issue a new card — there's no "move this between workloads" escape hatch.</p>
+        </div>
+        <div class="item">
+          <div class="marker">§</div>
+          <h4>Scope</h4>
+          <p>Default-deny: no rule matches, no spend happens. Allow-lists for merchants (domain or exact), MCC ranges, and caps at both per-tx and per-day granularity.</p>
+        </div>
+        <div class="item">
+          <div class="marker">⏱</div>
+          <h4>Lifecycle</h4>
+          <p>Mandates expire. Set <code>ttl.expires_at</code> on the job that needs them, not on the agent's lifetime. Or attach a webhook trigger to freeze on demand.</p>
+        </div>
+        <div class="item">
+          <div class="marker">✓</div>
+          <h4>Signature</h4>
+          <p>Ed25519, anchored to your operator key. Tamper with the JSON and authorization fails at the rail — before the network even sees it.</p>
+        </div>
+        <div class="item">
+          <div class="marker">⇄</div>
+          <h4>Replay</h4>
+          <p>Every authorization embeds the mandate hash. Reconcile any charge back to the exact mandate and the model trace that invoked the MCP tool.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     05 · Feature grid (the primitives you get for free)
+     ============================================================ -->
+<section class="section" data-screen-label="05 Features">
+  <div class="shell">
+    <div class="eyebrow"><span class="num">04</span> What you get</div>
+    <h2 class="h2" style="margin-top:18px;max-width:22ch">Guardrails, receipts, and kill-switches — as platform features, not glue code.</h2>
+
+    <div class="feat-grid">
+      <div class="glass feat">
+        <div class="glyph-sm" aria-hidden="true">●</div>
+        <h3>Per-merchant allow-lists</h3>
+        <p>Bound by MCC, domain, or exact merchant. Default-deny, explicit allow, composable.</p>
+      </div>
+      <div class="glass feat">
+        <div class="glyph-sm" aria-hidden="true">$</div>
+        <h3>Per-tx & daily caps</h3>
+        <p>Amount limits enforced at authorization. Soft caps that alert, hard caps that decline.</p>
+      </div>
+      <div class="glass feat">
+        <div class="glyph-sm" aria-hidden="true">⏻</div>
+        <h3>Live kill-switch</h3>
+        <p>Freeze any card in one call, or attach a mandate that freezes itself on webhook.</p>
+      </div>
+      <div class="glass feat">
+        <div class="glyph-sm" aria-hidden="true">⧉</div>
+        <h3>Operator ledger</h3>
+        <p>Roll up spend by agent, mandate, workflow. Export to your warehouse, accounting, or SIEM.</p>
+      </div>
+      <div class="glass feat">
+        <div class="glyph-sm" aria-hidden="true">↯</div>
+        <h3>Signed webhooks</h3>
+        <p>Every auth decision and receipt streamed as a signed event. At-least-once, with idempotency keys.</p>
+      </div>
+      <div class="glass feat">
+        <div class="glyph-sm" aria-hidden="true">⌘</div>
+        <h3>MCP server, hosted</h3>
+        <p>We host the MCP endpoint. Your agent connects, lists tools, and pays. No server code to ship.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     Final CTA
+     ============================================================ -->
+<section class="section" style="padding-block:64px 96px" data-screen-label="CTA">
+  <div class="shell">
+    <div class="glass final-cta">
+      <h2 class="h2">
+        <span class="shiny">Giving your agents the power to spend.</span>
+      </h2>
+      <div class="waitlist" style="margin-top:28px">
+        <input type="email" placeholder="you@company.com" aria-label="email">
+        <button class="btn primary">Join Waitlist<span class="arrow">→</span></button>
+      </div>
+      <div class="meta-row" style="justify-content:center;margin-top:18px">
+        <span>Join our waitlist today</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     Footer
+     ============================================================ -->
+<footer data-screen-label="Footer">
+  <div class="shell">
+    <div class="foot">
+      <div class="brand-col">
+        <div class="logo"><span class="mark"></span> cards.agents</div>
+        <div class="note">The money layer for autonomous agents. Based in Singapore. Built by folks from Aspire, Stripe, and a frontier lab.</div>
+      </div>
+      <div>
+        <h5>Product</h5>
+        <a>Overview</a>
+        <a>Mandate spec</a>
+        <a>MCP server</a>
+        <a>Changelog</a>
+      </div>
+      <div>
+        <h5>Developers</h5>
+        <a>Docs</a>
+        <a>API reference</a>
+        <a>SDKs</a>
+        <a>Status</a>
+      </div>
+      <div>
+        <h5>Trust</h5>
+        <a>Security</a>
+        <a>SOC 2 · in progress</a>
+        <a>PCI-DSS</a>
+        <a>Privacy</a>
+      </div>
+      <div>
+        <h5>Company</h5>
+        <a>About</a>
+        <a>Careers</a>
+        <a>Press</a>
+        <a>Contact</a>
+      </div>
+      <div class="legal">
+        <span>© 2026 · CARDS.AGENTS · SG</span>
+        <span>V0.3 · PREVIEW · BUILT WITH MANDATES</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================================================
+     Tweaks panel
+     ============================================================ -->
+<div class="tweaks" id="tweaks">
+  <h4><span>Tweaks</span><span class="dot"></span></h4>
+
+  <div class="tweak-row">
+    <label>Palette</label>
+    <div class="seg" data-seg="palette">
+      <button data-val="mint" class="on">Green</button>
+      <button data-val="dark">Cyan</button>
+      <button data-val="mono">Mono</button>
+    </div>
+  </div>
+
+  <div class="tweak-row">
+    <label>Mode</label>
+    <div class="seg" data-seg="mode">
+      <button data-val="dark" class="on">Dark</button>
+      <button data-val="light">Light</button>
+    </div>
+  </div>
+
+  <div class="tweak-row">
+    <label>Density</label>
+    <div class="seg" data-seg="density">
+      <button data-val="airy">Airy</button>
+      <button data-val="default" class="on">Default</button>
+      <button data-val="dense">Dense</button>
+    </div>
+  </div>
+
+  <div class="tweak-row">
+    <label>Hero copy</label>
+    <div class="seg" data-seg="copy">
+      <button data-val="A" class="on">Built for</button>
+      <button data-val="B">Money layer</button>
+      <button data-val="C">Plan · Pay</button>
+      <button data-val="D">A card per</button>
+    </div>
+  </div>
+
+  <div class="tweak-foot">Toggle tweaks in toolbar · state persists</div>
+</div>
+
+<script>
+(() => {
+  const body = document.body;
+
+  // ---- Defaults (editmode-persisted) ----
+  const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+    "palette": "mint",
+    "mode": "dark",
+    "density": "airy",
+    "copy": "A"
+  }/*EDITMODE-END*/;
+
+  const state = { ...TWEAK_DEFAULTS };
+
+  function apply() {
+    body.dataset.palette = state.palette;
+    body.dataset.mode    = state.mode;
+    body.dataset.density = state.density;
+    body.dataset.copy    = state.copy;
+
+    document.querySelectorAll('.hero-copy-variant').forEach(el => {
+      el.classList.toggle('on', el.dataset.variant === state.copy);
+    });
+
+    document.querySelectorAll('.seg').forEach(seg => {
+      const key = seg.dataset.seg;
+      seg.querySelectorAll('button').forEach(b => {
+        b.classList.toggle('on', b.dataset.val === state[key]);
+      });
+    });
+  }
+  apply();
+
+  // ---- Tweak controls ----
+  document.querySelectorAll('.seg').forEach(seg => {
+    seg.addEventListener('click', e => {
+      const btn = e.target.closest('button'); if (!btn) return;
+      state[seg.dataset.seg] = btn.dataset.val;
+      apply();
+      try { window.parent.postMessage({type:'__edit_mode_set_keys', edits: state}, '*'); } catch(e){}
+    });
+  });
+
+  // ---- Edit mode host protocol ----
+  const panel = document.getElementById('tweaks');
+  window.addEventListener('message', ev => {
+    const d = ev.data || {};
+    if (d.type === '__activate_edit_mode')   panel.classList.add('open');
+    if (d.type === '__deactivate_edit_mode') panel.classList.remove('open');
+  });
+  try { window.parent.postMessage({type:'__edit_mode_available'}, '*'); } catch(e){}
+
+  // ---- Mandate flow: align SVG paths to the actual node boxes ----
+  (() => {
+    const mf = document.getElementById('mandateFlow');
+    if (!mf) return;
+    const svg = mf.querySelector('svg.net');
+    if (!svg) return;
+    const edges  = svg.querySelectorAll('.edge');
+    const pulses = svg.querySelectorAll('.pulse-path.packet');
+    if (edges.length !== 4 || pulses.length !== 4) return;
+
+    const agent    = mf.querySelector('.m-node.agent');
+    const mandate  = mf.querySelector('.mandate-box');
+    const card     = mf.querySelector('.card-node');
+    const merchant = mf.querySelector('.m-node.merchant');
+    const receipt  = mf.querySelector('.m-node.receipt');
+    if (!agent || !mandate || !card || !merchant || !receipt) return;
+
+    // SVG viewBox is 0 0 400 420; convert DOM px into that space.
+    const VB_W = 400, VB_H = 420;
+    const GAP = 6; // px of breathing room between line end and box edge (in SVG units)
+
+    function rect(el, container) {
+      const b = el.getBoundingClientRect();
+      const c = container.getBoundingClientRect();
+      return {
+        l: ((b.left - c.left)   / c.width)  * VB_W,
+        r: ((b.right - c.left)  / c.width)  * VB_W,
+        t: ((b.top - c.top)     / c.height) * VB_H,
+        b: ((b.bottom - c.top)  / c.height) * VB_H,
+        cx: ((b.left + b.width/2 - c.left) / c.width)  * VB_W,
+        cy: ((b.top  + b.height/2 - c.top) / c.height) * VB_H,
+      };
+    }
+
+    function layout() {
+      const A = rect(agent, mf);
+      const M = rect(mandate, mf);
+      const C = rect(card, mf);
+      const X = rect(merchant, mf);
+      const R = rect(receipt, mf);
+
+      // Endpoints with GAP breathing room so the line doesn't touch the box:
+      // Agent.right-mid → Mandate.bottom-left
+      const p1 = { x1: A.r + GAP, y1: A.cy, x2: M.l + (M.r - M.l) * 0.28, y2: M.b + GAP };
+      // Mandate.bottom-center → Card.top-center
+      const p2 = { x1: M.cx, y1: M.b + GAP, x2: C.cx, y2: C.t - GAP };
+      // Mandate.bottom-right → Merchant.left-mid
+      const p3 = { x1: M.l + (M.r - M.l) * 0.72, y1: M.b + GAP, x2: X.l - GAP, y2: X.cy };
+      // Card.bottom-center → Receipt.top-center
+      const p4 = { x1: C.cx, y1: C.b + GAP, x2: R.cx, y2: R.t - GAP };
+
+      // Build path strings: two arched curves for p1/p3, straight lines for p2/p4.
+      const paths = [
+        `M ${p1.x1} ${p1.y1} C ${(p1.x1 + p1.x2)/2} ${p1.y1}, ${p1.x2} ${(p1.y1 + p1.y2)/2}, ${p1.x2} ${p1.y2}`,
+        `M ${p2.x1} ${p2.y1} L ${p2.x2} ${p2.y2}`,
+        `M ${p3.x1} ${p3.y1} C ${p3.x1} ${(p3.y1 + p3.y2)/2}, ${(p3.x1 + p3.x2)/2} ${p3.y2}, ${p3.x2} ${p3.y2}`,
+        `M ${p4.x1} ${p4.y1} L ${p4.x2} ${p4.y2}`,
+      ];
+      paths.forEach((d, i) => {
+        edges[i].setAttribute('d', d);
+        pulses[i].setAttribute('d', d);
+      });
+    }
+
+    // Run after layout settles, then on any size change.
+    const run = () => requestAnimationFrame(layout);
+    run();
+    window.addEventListener('resize', run);
+    if (window.ResizeObserver) new ResizeObserver(run).observe(mf);
+    // Re-run after fonts load (node sizes may shift).
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(run);
+  })();
+
+  // ---- Live Authorizations: rolling ticker (data-rotate, fixed rows) ----
+  (() => {
+    const feed = document.querySelector('.hero-feed .feed-list');
+    const counter = document.querySelector('.hero-feed .feed-counter');
+    if (!feed || !counter) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const POOL = [
+      { m: 'aws.amazon.com',     ok: true,  amt: [12, 48, 96, 204, 412, 820] },
+      { m: 'openai.com',         ok: true,  amt: [8, 14, 22, 48, 120] },
+      { m: 'anthropic.com',      ok: true,  amt: [20, 48, 120, 240] },
+      { m: 'stripe.com',         ok: true,  amt: [9, 29, 79, 299] },
+      { m: 'vercel.com',         ok: true,  amt: [20, 40, 150, 400] },
+      { m: 'fly.io',             ok: true,  amt: [5, 19, 62, 140] },
+      { m: 'cloudflare.com',     ok: true,  amt: [5, 20, 200] },
+      { m: 'supabase.com',       ok: true,  amt: [25, 75, 599] },
+      { m: 'github.com',         ok: true,  amt: [4, 21, 44] },
+      { m: 'unknown-vendor.co',  ok: false, amt: [19, 42, 88] },
+      { m: 'promo-cashback.xyz', ok: false, amt: [2, 9, 35] },
+      { m: 'crypto-swap.io',     ok: false, amt: [120, 300, 900] },
+    ];
+
+    const pick = (a) => a[Math.floor(Math.random() * a.length)];
+    const pad2 = (n) => n.toString().padStart(2, '0');
+
+    function parseCounter() {
+      return parseInt(counter.textContent.replace(/[^0-9]/g, ''), 10) || 1284;
+    }
+    function setCounter(n) {
+      counter.textContent = n.toLocaleString('en-US') + ' today';
+    }
+
+    // Fixed set of rows. Layout convention (matches existing markup):
+    // rowEls[0] = OLDEST (top), rowEls[N-1] = NEWEST (bottom).
+    // New entries arrive at the bottom; rows drift up; oldest is discarded.
+    const rowEls = Array.from(feed.querySelectorAll('.feed-row'));
+    const N = rowEls.length;
+
+    // Seed entries from existing markup so first paint matches what's there.
+    // entries[i].age: rowEls[0] is oldest → largest age; rowEls[N-1] newest → smallest.
+    const entries = rowEls.map((r, i) => ({
+      m: r.querySelector('.feed-m').textContent.trim(),
+      amt: parseFloat(r.querySelector('.feed-a').textContent.replace(/[^0-9.]/g, '')) || 0,
+      ok: r.dataset.status !== 'deny',
+      age: (N - i) * 3 + 1,
+    }));
+
+    function fmtTime(sec) {
+      if (sec < 60)   return '00:' + pad2(sec);
+      if (sec < 3600) return pad2(Math.floor(sec/60)) + ':' + pad2(sec % 60);
+      return Math.floor(sec/3600) + 'h ' + pad2(Math.floor((sec%3600)/60)) + 'm';
+    }
+
+    function paintRow(el, entry, { fresh = false } = {}) {
+      el.dataset.status = entry.ok ? 'ok' : 'deny';
+      el.querySelector('.feed-t').textContent = fmtTime(entry.age);
+      el.querySelector('.feed-m').textContent = entry.m;
+      el.querySelector('.feed-a').textContent = '$' + entry.amt.toFixed(2);
+      const tag = el.querySelector('.tag');
+      tag.classList.toggle('on',  entry.ok);
+      tag.classList.toggle('warn', !entry.ok);
+      tag.innerHTML = '<span class="dot"></span>' + (entry.ok ? 'allow' : 'deny');
+      if (fresh) {
+        el.classList.remove('is-fresh');
+        // force reflow so the animation re-triggers cleanly
+        void el.offsetWidth;
+        el.classList.add('is-fresh');
+        setTimeout(() => el.classList.remove('is-fresh'), 1800);
+      }
+    }
+
+    function newEntry() {
+      const src = pick(POOL);
+      return { m: src.m, amt: pick(src.amt), ok: src.ok, age: 0 };
+    }
+
+    function tick() {
+      // Age every entry by 2-5s
+      const delta = 2 + Math.floor(Math.random() * 4);
+      entries.forEach(e => e.age += delta);
+
+      // Rotate: drop the oldest (entries[0], top), append a new one at the bottom.
+      entries.shift();
+      entries.push(newEntry());
+
+      // Phase 1: every row slides UP by one slot.
+      // Top row (oldest) fades out as it leaves.
+      const rowH = rowEls[0].getBoundingClientRect().height;
+      rowEls.forEach((el, i) => {
+        el.style.transition = 'transform 520ms cubic-bezier(.2,.7,.2,1), opacity 380ms ease';
+        el.style.transform = `translateY(-${rowH}px)`;
+        if (i === 0) el.style.opacity = '0';
+      });
+
+      // Phase 2: snap positions back, repaint with rotated data.
+      // The new bottom row starts slightly below + transparent and settles in.
+      setTimeout(() => {
+        rowEls.forEach((el, i) => {
+          el.style.transition = 'none';
+          el.style.transform = '';
+          if (i === rowEls.length - 1) {
+            el.style.opacity = '0';
+            el.style.transform = `translateY(${rowH * 0.4}px)`;
+          } else {
+            el.style.opacity = '';
+          }
+          // rows[i] now shows entries[i]. New entry lives at the bottom.
+          paintRow(el, entries[i], { fresh: i === rowEls.length - 1 });
+        });
+        requestAnimationFrame(() => {
+          const bottom = rowEls[rowEls.length - 1];
+          bottom.style.transition = 'transform 420ms cubic-bezier(.2,.7,.2,1), opacity 420ms ease';
+          bottom.style.opacity = '';
+          bottom.style.transform = '';
+          setTimeout(() => {
+            rowEls.forEach(el => { el.style.transition = ''; });
+          }, 460);
+        });
+      }, 540);
+
+      setCounter(parseCounter() + 1);
+    }
+
+    let timer;
+    function schedule() {
+      const delay = 2000 + Math.random() * 2000;
+      timer = setTimeout(() => { tick(); schedule(); }, delay);
+    }
+    setTimeout(schedule, 2200);
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) { clearTimeout(timer); }
+      else { clearTimeout(timer); schedule(); }
+    });
+  })();
+
+  // ---- Hero JSON: live typing effect ----
+  (() => {
+    const pre = document.querySelector('.hero-code pre');
+    if (!pre) return;
+
+    // Collect every text node in the pre, in order, along with its parent.
+    // We'll reveal characters by walking these nodes and slicing their text.
+    const walker = document.createTreeWalker(pre, NodeFilter.SHOW_TEXT);
+    const chunks = [];
+    while (walker.nextNode()) {
+      const n = walker.currentNode;
+      chunks.push({ node: n, full: n.nodeValue, len: n.nodeValue.length });
+    }
+    const total = chunks.reduce((a, c) => a + c.len, 0);
+    if (!total) return;
+
+    // Precompute pause indexes: the character position just BEFORE each
+    // line-comment (// …). Each comment introduces a new JSON block, so
+    // pausing here lets the previous block settle before the next one starts.
+    const fullText = chunks.map(c => c.full).join('');
+    const pauseAfter = new Set();
+    for (let i = 0; i < fullText.length - 1; i++) {
+      if (fullText[i] === '/' && fullText[i + 1] === '/') {
+        // Only treat as a line-comment if it starts a line (preceded by \n).
+        // Skip the very first comment — no block before it to pause over.
+        if (i > 0 && fullText[i - 1] === '\n') {
+          pauseAfter.add(i);
+        }
+      }
+    }
+    const BLOCK_PAUSE_MS = 1000;
+
+    // Caret element appended after pre so it sits at the end of visible text.
+    pre.classList.add('typing');
+    const caret = document.createElement('span');
+    caret.className = 'caret';
+    pre.appendChild(caret);
+
+    function setReveal(n) {
+      let remaining = n;
+      let lastNode = null;
+      for (const c of chunks) {
+        if (remaining >= c.len) {
+          c.node.nodeValue = c.full;
+          lastNode = c.node;
+          remaining -= c.len;
+        } else if (remaining > 0) {
+          c.node.nodeValue = c.full.slice(0, remaining);
+          lastNode = c.node;
+          remaining = 0;
+        } else {
+          c.node.nodeValue = '';
+        }
+      }
+      // move caret to end of pre
+      if (caret.parentNode !== pre) pre.appendChild(caret);
+      pre.appendChild(caret);
+    }
+
+    // Respect reduced motion: show everything statically.
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) { setReveal(total); caret.remove(); return; }
+
+    // Timing: burst-typing with occasional pauses to feel natural.
+    const CHARS_PER_SEC_FAST = 45;
+    const CHARS_PER_SEC_SLOW = 18;
+    const HOLD_AT_END_MS = 3200;
+    const RESTART_DELAY_MS = 500;
+
+    let n = 0;
+    let last = performance.now();
+
+    function tick(now) {
+      const dt = (now - last) / 1000;
+      last = now;
+
+      // Ease between fast and slow based on line breaks near the cursor.
+      const prevChar = chunks.reduce((acc, c) => {
+        if (acc.found) return acc;
+        if (n <= acc.count + c.len) {
+          acc.char = c.full[n - acc.count - 1] || '';
+          acc.found = true;
+        } else {
+          acc.count += c.len;
+        }
+        return acc;
+      }, { count: 0, char: '', found: false }).char;
+
+      const speed = (prevChar === '\n' || prevChar === '{' || prevChar === '[') ? CHARS_PER_SEC_SLOW : CHARS_PER_SEC_FAST;
+      const nextN = Math.min(total, n + dt * speed);
+
+      // Check for any block-boundary pause between n (exclusive) and nextN (inclusive).
+      const floorN = Math.floor(n);
+      const floorNext = Math.floor(nextN);
+      let pauseAt = -1;
+      for (let k = floorN + 1; k <= floorNext; k++) {
+        if (pauseAfter.has(k)) { pauseAt = k; break; }
+      }
+      if (pauseAt !== -1) {
+        n = pauseAt;
+        setReveal(pauseAt);
+        setTimeout(() => { last = performance.now(); requestAnimationFrame(tick); }, BLOCK_PAUSE_MS);
+        return;
+      }
+      n = nextN;
+      setReveal(Math.floor(n));
+
+      if (n >= total) {
+        setTimeout(() => {
+          n = 0;
+          setReveal(0);
+          setTimeout(() => { last = performance.now(); requestAnimationFrame(tick); }, RESTART_DELAY_MS);
+        }, HOLD_AT_END_MS);
+        return;
+      }
+      requestAnimationFrame(tick);
+    }
+
+    // Start from empty after a small beat so the section mounts visually first.
+    setReveal(0);
+    setTimeout(() => { last = performance.now(); requestAnimationFrame(tick); }, 500);
+  })();
+
+  // ---- Glass cursor glow ----
+  let raf;
+  document.addEventListener('mousemove', e => {
+    if (raf) return;
+    raf = requestAnimationFrame(() => {
+      raf = null;
+      document.querySelectorAll('.glass').forEach(el => {
+        const r = el.getBoundingClientRect();
+        if (e.clientX < r.left - 40 || e.clientX > r.right + 40 ||
+            e.clientY < r.top  - 40 || e.clientY > r.bottom + 40) return;
+        const x = ((e.clientX - r.left) / r.width)  * 100;
+        const y = ((e.clientY - r.top)  / r.height) * 100;
+        el.style.setProperty('--mx', x + '%');
+        el.style.setProperty('--my', y + '%');
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
